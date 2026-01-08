@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration - Blood Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/blood-needs">Who Needs Blood</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Donor Registration Form -->
+    <div class="container">
+        <div class="content">
+            <h1 class="page-title">Become a Life Saver - Register as Donor</h1>
+            
+            <div class="form-container">
+                <form action="/submit-donor" method="POST">
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required 
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <!-- Blood Group -->
+                    <div class="form-group">
+                        <label for="blood_group">Blood Group *</label>
+                        <select id="blood_group" name="blood_group" required>
+                            <option value="">-- Select Your Blood Group --</option>
+                            <option value="A+">A+ (A Positive)</option>
+                            <option value="A-">A- (A Negative)</option>
+                            <option value="B+">B+ (B Positive)</option>
+                            <option value="B-">B- (B Negative)</option>
+                            <option value="AB+">AB+ (AB Positive)</option>
+                            <option value="AB-">AB- (AB Negative)</option>
+                            <option value="O+">O+ (O Positive)</option>
+                            <option value="O-">O- (O Negative)</option>
+                        </select>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="18" max="65" required 
+                               placeholder="Enter your age (18-65)">
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="form-group">
+                        <label for="contact">Contact Number *</label>
+                        <input type="tel" id="contact" name="contact" required 
+                               placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+
+                    <!-- City -->
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required 
+                               placeholder="Enter your city">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-danger">Register as Donor</button>
+                        <a href="/" class="btn btn-outline" style="margin-left: 1rem;">Back to Home</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Donor Information -->
+            <div class="mt-2">
+                <h3 style="color: var(--primary-red); text-align: center; margin-bottom: 1.5rem;">
+                    💪 Who Can Donate Blood?
+                </h3>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">✅</div>
+                        <h4 style="color: var(--primary-red);">Age Requirement</h4>
+                        <p>Between 18 and 65 years old</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">⚖️</div>
+                        <h4 style="color: var(--primary-red);">Weight Requirement</h4>
+                        <p>Minimum 50 kg body weight</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">❤️</div>
+                        <h4 style="color: var(--primary-red);">Good Health</h4>
+                        <p>In good physical and mental health</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="icon">🩺</div>
+                        <h4 style="color: var(--primary-red);">No Recent Illness</h4>
+                        <p>Free from infections and diseases</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

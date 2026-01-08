@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Management System - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/blood-needs">Who Needs Blood</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Save Lives, Donate Blood</h1>
+        <p>Join our community of life-savers. Every donation counts.</p>
+        <div class="hero-buttons">
+            <a href="/request-blood" class="btn btn-primary">Request Blood</a>
+            <a href="/donor-register" class="btn btn-outline">Become a Donor</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <div class="container">
+        <h2 class="page-title">Why Choose Us?</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🩸</div>
+                <h3>Easy Blood Request</h3>
+                <p>Request blood quickly and easily through our streamlined platform. Get connected with donors in your area instantly.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🤝</div>
+                <h3>Verified Donors</h3>
+                <p>All our donors are registered and verified to ensure safe and reliable blood donation services.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🏥</div>
+                <h3>Hospital Network</h3>
+                <p>Connected with multiple hospitals and medical facilities for seamless blood donation coordination.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>24/7 Available</h3>
+                <p>Our platform is available round the clock to handle emergency blood requirements anytime.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your personal information is kept secure and confidential with our advanced data protection.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Track Requests</h3>
+                <p>Monitor your blood requests and donation history through personalized dashboards.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="container">
+        <div class="content text-center">
+            <h2 style="color: var(--primary-red); margin-bottom: 1rem;">Every Drop Counts</h2>
+            <p style="font-size: 1.2rem; color: var(--dark-gray); margin-bottom: 2rem;">
+                Donating blood takes only an hour, but it can save lives for a lifetime. 
+                Join our mission to ensure no one suffers due to blood shortage.
+            </p>
+            <a href="/donor-register" class="btn btn-danger">Register as Donor Today</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved. | Developed for Educational Purpose</p>
+    </footer>
+</body>
+</html>

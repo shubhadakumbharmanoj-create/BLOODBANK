@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Blood Bank Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/blood-needs">Who Needs Blood</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <div class="container">
+
+        <!-- Project Title -->
+        <div class="content text-center"
+             style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%); color: white;">
+            <h1>About Blood Bank Management System</h1>
+            <p style="font-size: 1.1rem; opacity: 0.95;">
+                A college mini project for managing blood donations efficiently
+            </p>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="content">
+            <h2 class="page-title">📖 Project Overview</h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--dark-gray);
+                      text-align: center; max-width: 900px; margin: 0 auto;">
+                The Blood Bank Management System is a comprehensive web application designed to streamline
+                the process of blood donation and request management. This system connects blood donors,
+                patients in need, hospitals, and administrators on a single platform, making the entire
+                blood donation process more efficient and accessible.
+            </p>
+        </div>
+
+        <!-- Key Features -->
+        <div class="content">
+            <h2 class="page-title">✨ Key Features</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">👤</div>
+                    <h3>User Blood Request</h3>
+                    <p>Anyone can request blood quickly by filling a simple form with patient details.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">🤝</div>
+                    <h3>Donor Registration</h3>
+                    <p>Donors can register themselves with their blood group and contact details.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Donor Dashboard</h3>
+                    <p>Registered donors get a dashboard showing matching blood requests.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">🏥</div>
+                    <h3>Hospital Dashboard</h3>
+                    <p>Hospitals can view all blood requests and available donors.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">⚙️</div>
+                    <h3>Admin Panel</h3>
+                    <p>Admins can manage donors, requests, and system data.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h3>Responsive Design</h3>
+                    <p>Works smoothly on mobile, tablet, and desktop devices.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="content">
+            <h2 class="page-title">🔧 Technology Stack</h2>
+
+            <div class="donor-info">
+                <h3>Backend</h3>
+                <p>Flask (Python), SQLite</p>
+            </div>
+
+            <div class="donor-info">
+                <h3>Frontend</h3>
+                <p>HTML5, CSS3</p>
+            </div>
+        </div>
+
+        <!-- How to Run -->
+        <div class="content">
+            <h2 class="page-title">🚀 How to Run</h2>
+            <ol>
+                <li>Install Python</li>
+                <li>Install Flask</li>
+                <li>Run <code>python app.py</code></li>
+                <li>Open <code>http://127.0.0.1:5000</code></li>
+            </ol>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="content text-center">
+            <a href="/" class="btn btn-primary">Back to Home</a>
+            <a href="/donor-register" class="btn btn-danger">Register as Donor</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved.</p>
+    </footer>
+    
+
+</body>
+</html>

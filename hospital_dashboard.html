@@ -1,0 +1,360 @@
+{% extends 'base.html' %}
+
+{% block title %}Hospital Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="content text-center" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%); color: white; margin-bottom: 2rem;">
+        <h1 style="margin-bottom: 0.5rem;">🏥 Hospital Dashboard</h1>
+        <p style="font-size: 1.2rem; opacity: 0.95;">Comprehensive Blood Bank Management System</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <h3>{{ total_donors }}</h3>
+                <p>Total Donors</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🩸</div>
+            <div class="stat-content">
+                <h3>{{ total_requests }}</h3>
+                <p>Total Requests</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-content">
+                <h3>{{ pending_requests }}</h3>
+                <p>Pending Requests</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-content">
+                <h3>{{ fulfilled_requests }}</h3>
+                <p>Fulfilled Requests</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blood Group Statistics -->
+    <div class="content">
+        <h2 class="page-title">🩸 Donor Blood Group Distribution</h2>
+        <div class="blood-group-stats">
+            {% for blood_group, count in donor_stats.items() %}
+            <div class="blood-group-item">
+                <span class="blood-group-badge">{{ blood_group }}</span>
+                <span class="count">{{ count }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Management Tabs -->
+    <div class="tabs">
+        <button class="tab-button active" onclick="showTab('donors')">👥 Manage Donors</button>
+        <button class="tab-button" onclick="showTab('requests')">🩸 Manage Requests</button>
+    </div>
+
+    <!-- Donors Tab -->
+    <div id="donors-tab" class="tab-content active">
+        <div class="content">
+            <h2 class="page-title">👥 Donor Management</h2>
+
+            {% if donors %}
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Blood Group</th>
+                                <th>Age</th>
+                                <th>Contact</th>
+                                <th>City</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for donor in donors %}
+                            <tr>
+                                <td>#{{ donor.id }}</td>
+                                <td>{{ donor.name }}</td>
+                                <td><span class="blood-group-badge">{{ donor.blood_group }}</span></td>
+                                <td>{{ donor.age }}</td>
+                                <td>{{ donor.contact }}</td>
+                                <td>{{ donor.city }}</td>
+                                <td>{{ donor.registration_date }}</td>
+                                <td>
+                                    <a href="/hospital-delete-donor/{{ donor.id }}" class="btn btn-danger btn-small"
+                                       onclick="return confirm('Are you sure you want to delete this donor?')">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="no-data">
+                    <div class="icon">👥</div>
+                    <p>No donors registered yet.</p>
+                    <a href="/donor-register" class="btn btn-primary">Register First Donor</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Requests Tab -->
+    <div id="requests-tab" class="tab-content">
+        <div class="content">
+            <h2 class="page-title">🩸 Blood Request Management</h2>
+
+            {% if requests %}
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient Name</th>
+                                <th>Blood Group</th>
+                                <th>Units</th>
+                                <th>Hospital</th>
+                                <th>Contact</th>
+                                <th>City</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for request in requests %}
+                            <tr>
+                                <td>#{{ request.id }}</td>
+                                <td>{{ request.patient_name }}</td>
+                                <td><span class="blood-group-badge">{{ request.blood_group }}</span></td>
+                                <td>{{ request.quantity }}</td>
+                                <td>{{ request.hospital_name }}</td>
+                                <td>{{ request.contact }}</td>
+                                <td>{{ request.city }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ request.status.lower() }}">
+                                        {{ request.status }}
+                                    </span>
+                                </td>
+                                <td>{{ request.request_date }}</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        {% if request.status == 'Pending' %}
+                                            <a href="/update-request-status/{{ request.id }}/Fulfilled"
+                                               class="btn btn-success btn-small">Fulfill</a>
+                                            <a href="/update-request-status/{{ request.id }}/Cancelled"
+                                               class="btn btn-warning btn-small">Cancel</a>
+                                        {% endif %}
+                                        <a href="/hospital-delete-request/{{ request.id }}"
+                                           class="btn btn-danger btn-small"
+                                           onclick="return confirm('Are you sure you want to delete this request?')">
+                                            Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="no-data">
+                    <div class="icon">🩸</div>
+                    <p>No blood requests found.</p>
+                    <a href="/request-blood" class="btn btn-primary">Create First Request</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="content text-center">
+        <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">Quick Actions</h3>
+        <div class="quick-actions">
+            <a href="/donor-register" class="btn btn-danger">Register New Donor</a>
+            <a href="/request-blood" class="btn btn-primary">New Blood Request</a>
+            <a href="/blood-needs" class="btn btn-outline">View Urgent Needs</a>
+            <a href="/admin-dashboard" class="btn btn-outline">Admin Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 5px 20px var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .stat-content h3 {
+        font-size: 2rem;
+        margin: 0;
+        color: var(--primary-red);
+        font-weight: bold;
+    }
+
+    .stat-content p {
+        margin: 0.25rem 0 0 0;
+        color: var(--dark-gray);
+        font-weight: 500;
+    }
+
+    .blood-group-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+
+    .blood-group-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--light-gray);
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+    }
+
+    .blood-group-item .count {
+        font-weight: bold;
+        color: var(--primary-red);
+        font-size: 1.1rem;
+    }
+
+    .tabs {
+        display: flex;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--light-gray);
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+        color: var(--dark-gray);
+    }
+
+    .tab-button.active {
+        color: var(--primary-red);
+        border-bottom-color: var(--primary-red);
+    }
+
+    .tab-button:hover {
+        color: var(--primary-red);
+        background-color: var(--light-red);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .tabs {
+            flex-direction: column;
+        }
+
+        .tab-button {
+            text-align: center;
+        }
+
+        .quick-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .action-buttons {
+            flex-direction: row;
+            justify-content: center;
+        }
+    }
+</style>
+
+<script>
+    function showTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(button => button.classList.remove('active'));
+
+        // Show selected tab
+        document.getElementById(tabName + '-tab').classList.add('active');
+
+        // Add active class to clicked button
+        event.target.classList.add('active');
+    }
+</script>
+{% endblock %}

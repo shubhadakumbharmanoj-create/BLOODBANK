@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - Blood Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/blood-needs">Who Needs Blood</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Donor Dashboard -->
+    <div class="container">
+        <!-- Welcome Message -->
+        <div class="content text-center" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%); color: white;">
+            <h1 style="margin-bottom: 0.5rem;">Welcome, {{ donor.name }}! 🎉</h1>
+            <p style="font-size: 1.2rem; opacity: 0.95;">Thank you for registering as a blood donor. You're a hero!</p>
+        </div>
+
+        <!-- Donor Information Card -->
+        <div class="donor-info">
+            <h3>👤 Your Donor Profile</h3>
+            <div class="donor-details">
+                <div class="detail-item">
+                    <span class="detail-label">Name</span>
+                    <span class="detail-value">{{ donor.name }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Blood Group</span>
+                    <span class="detail-value">
+                        <span class="blood-group-badge">{{ donor.blood_group }}</span>
+                    </span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Age</span>
+                    <span class="detail-value">{{ donor.age }} years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Contact</span>
+                    <span class="detail-value">{{ donor.contact }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">City</span>
+                    <span class="detail-value">{{ donor.city }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Registration Date</span>
+                    <span class="detail-value">{{ donor.registration_date }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matching Blood Requests -->
+        <div class="content">
+            <h2 class="page-title">🩸 Blood Requests Matching Your Profile</h2>
+            <p class="text-center text-muted">
+                These are active blood requests in your city that match your blood group.
+                Please contact them if you're available to donate.
+            </p>
+
+            {% if requests %}
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Patient Name</th>
+                                <th>Blood Group</th>
+                                <th>Units Needed</th>
+                                <th>Hospital</th>
+                                <th>Contact</th>
+                                <th>City</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for request in requests %}
+                            <tr>
+                                <td>#{{ request.id }}</td>
+                                <td>{{ request.patient_name }}</td>
+                                <td><span class="blood-group-badge">{{ request.blood_group }}</span></td>
+                                <td>{{ request.quantity }}</td>
+                                <td>{{ request.hospital_name }}</td>
+                                <td>{{ request.contact }}</td>
+                                <td>{{ request.city }}</td>
+                                <td>{{ request.request_date }}</td>
+                                <td><span class="status-badge status-pending">{{ request.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="no-data">
+                    <div class="icon">📋</div>
+                    <p>No matching blood requests found at the moment.</p>
+                    <p style="color: var(--dark-gray); font-size: 0.95rem;">
+                        We'll notify you when someone in your city needs {{ donor.blood_group }} blood.
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="content text-center">
+            <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">Quick Actions</h3>
+            <a href="/" class="btn btn-primary">Back to Home</a>
+            <a href="/view-requests" class="btn btn-outline" style="margin-left: 1rem;">View All Requests</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

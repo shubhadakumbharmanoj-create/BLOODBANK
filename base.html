@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Blood Bank{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">🩸</span> Blood Bank
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('donor_register') }}">Register as Donor</a></li>
+            <li><a href="{{ url_for('request_blood') }}">Request Blood</a></li>
+            <li><a href="{{ url_for('blood_needs') }}">Blood Needs</a></li>
+            {% if session.get('user_id') %}
+                <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+                <li><a href="{{ url_for('hospital_dashboard') }}">Hospital Dashboard</a></li>
+                <li><a href="{{ url_for('donor_dashboard') }}">Donor Dashboard</a></li>
+                <li><span class="nav-user">Welcome, {{ session.get('username') }}!</span></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('signup') }}">Sign Up</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>&copy; 2024 Blood Bank Management System</p>
+</footer>
+
+</body>
+</html>

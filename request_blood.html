@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - Blood Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/blood-needs">Who Needs Blood</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Request Blood Form -->
+    <div class="container">
+        <div class="content">
+            <h1 class="page-title">Request Blood</h1>
+            
+            <div class="form-container">
+                <form action="/submit-request" method="POST">
+                    <!-- Patient Name -->
+                    <div class="form-group">
+                        <label for="patient_name">Patient Name *</label>
+                        <input type="text" id="patient_name" name="patient_name" required 
+                               placeholder="Enter patient's full name">
+                    </div>
+
+                    <!-- Blood Group -->
+                    <div class="form-group">
+                        <label for="blood_group">Blood Group Needed *</label>
+                        <select id="blood_group" name="blood_group" required>
+                            <option value="">-- Select Blood Group --</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="form-group">
+                        <label for="quantity">Quantity (Units) *</label>
+                        <input type="number" id="quantity" name="quantity" min="1" max="10" required 
+                               placeholder="Number of units needed">
+                    </div>
+
+                    <!-- Hospital Name -->
+                    <div class="form-group">
+                        <label for="hospital_name">Hospital Name *</label>
+                        <input type="text" id="hospital_name" name="hospital_name" required 
+                               placeholder="Enter hospital name">
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="form-group">
+                        <label for="contact">Contact Number *</label>
+                        <input type="tel" id="contact" name="contact" required 
+                               placeholder="Enter contact number" pattern="[0-9]{10}">
+                    </div>
+
+                    <!-- City -->
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required 
+                               placeholder="Enter city name">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-danger">Submit Request</button>
+                        <a href="/" class="btn btn-outline" style="margin-left: 1rem;">Cancel</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Information Box -->
+            <div class="content text-center mt-2" style="background-color: var(--light-red);">
+                <h3 style="color: var(--primary-red); margin-bottom: 1rem;">📋 Important Information</h3>
+                <p style="color: var(--dark-gray);">
+                    Please ensure all information provided is accurate. 
+                    Our team will contact you within 24 hours to process your blood request. 
+                    For emergencies, please call your nearest hospital directly.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Blood Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Admin Dashboard -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="content text-center" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%); color: white;">
+            <h1>⚙️ Admin Dashboard</h1>
+            <p style="font-size: 1.1rem; opacity: 0.95;">Complete Blood Bank Management & Monitoring</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="content">
+            <h2 class="page-title">📊 System Statistics</h2>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="icon">👥</div>
+                    <div class="number">{{ total_donors }}</div>
+                    <div class="label">Total Donors</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="icon">🩸</div>
+                    <div class="number">{{ total_requests }}</div>
+                    <div class="label">Total Requests</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="icon">🏥</div>
+                    <div class="number">{{ total_hospitals }}</div>
+                    <div class="label">Registered Hospitals</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="icon">⏳</div>
+                    <div class="number">{{ pending_requests }}</div>
+                    <div class="label">Pending Requests</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Options -->
+        <div class="content">
+            <h2 class="page-title">🔧 Management Options</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3>Manage Donors</h3>
+                    <p>View, search, and manage all registered blood donors in the system.</p>
+                    <a href="/view-donors" class="btn btn-primary btn-small" style="margin-top: 1rem;">View Donors</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">🩸</div>
+                    <h3>Manage Requests</h3>
+                    <p>View and manage all blood requests from patients and hospitals.</p>
+                    <a href="/view-requests" class="btn btn-primary btn-small" style="margin-top: 1rem;">View Requests</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">➕</div>
+                    <h3>New Blood Request</h3>
+                    <p>Create a new blood request on behalf of patients or hospitals.</p>
+                    <a href="/request-blood" class="btn btn-danger btn-small" style="margin-top: 1rem;">New Request</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>Register Donor</h3>
+                    <p>Register a new blood donor and add them to the database.</p>
+                    <a href="/donor-register" class="btn btn-primary btn-small" style="margin-top: 1rem;">Register Donor</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="content">
+            <h2 class="page-title">📈 System Overview</h2>
+            
+            <div style="background: var(--light-red); padding: 2rem; border-radius: 10px; text-align: center;">
+                <h3 style="color: var(--primary-red); margin-bottom: 1rem;">Blood Bank Status</h3>
+                <p style="font-size: 1.1rem; color: var(--dark-gray); line-height: 1.8;">
+                    The system currently has <strong>{{ total_donors }}</strong> registered donors 
+                    ready to help save lives. There are <strong>{{ pending_requests }}</strong> pending 
+                    blood requests that need immediate attention. Keep monitoring the dashboard 
+                    for real-time updates.
+                </p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="content text-center">
+            <h3 style="color: var(--primary-red); margin-bottom: 1.5rem;">Quick Actions</h3>
+            <a href="/" class="btn btn-primary">Back to Home</a>
+            <a href="/hospital-dashboard" class="btn btn-outline" style="margin-left: 1rem;">Hospital View</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

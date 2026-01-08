@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Needs Blood - Blood Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🩸</span>
+                Blood Bank
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/donor-register">Become Donor</a></li>
+                <li><a href="/hospital-dashboard">Hospital</a></li>
+                <li><a href="/admin-dashboard">Admin</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Blood Needs Section -->
+    <div class="container">
+        <!-- Header -->
+        <div class="content text-center" style="background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%); color: white; margin-bottom: 2rem;">
+            <h1 style="margin-bottom: 0.5rem;">🩸 Who Needs Blood Right Now?</h1>
+            <p style="font-size: 1.2rem; opacity: 0.95;">Urgent blood requests from patients in need</p>
+        </div>
+
+        <!-- Blood Requests -->
+        <div class="content">
+            <h2 class="page-title">🚨 Active Blood Requests</h2>
+
+            {% if requests %}
+                <p class="text-center text-muted" style="margin-bottom: 2rem;">
+                    <strong>{{ requests|length }}</strong> patients are currently waiting for blood donations.
+                    Your donation can save lives!
+                </p>
+
+                <div class="requests-grid">
+                    {% for request in requests %}
+                    <div class="request-card">
+                        <div class="request-header">
+                            <div class="patient-info">
+                                <h3>{{ request.patient_name }}</h3>
+                                <div class="blood-group-large">
+                                    <span class="blood-group-badge">{{ request.blood_group }}</span>
+                                </div>
+                            </div>
+                            <div class="request-id">#{{ request.id }}</div>
+                        </div>
+
+                        <div class="request-details">
+                            <div class="detail-row">
+                                <span class="label">Units Needed:</span>
+                                <span class="value">{{ request.quantity }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Hospital:</span>
+                                <span class="value">{{ request.hospital_name }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Location:</span>
+                                <span class="value">{{ request.city }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Contact:</span>
+                                <span class="value">{{ request.contact }}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Request Date:</span>
+                                <span class="value">{{ request.request_date }}</span>
+                            </div>
+                        </div>
+
+                        <div class="request-actions">
+                            <div class="urgency-badge">
+                                <span class="status-badge status-pending">URGENT</span>
+                            </div>
+                            <a href="/donor-register" class="btn btn-danger btn-small">
+                                Donate Now
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-data">
+                    <div class="icon">✅</div>
+                    <p>Great news! No urgent blood requests at the moment.</p>
+                    <p style="color: var(--dark-gray); font-size: 0.95rem;">
+                        But blood is always needed. Consider registering as a donor to help future patients.
+                    </p>
+                    <a href="/donor-register" class="btn btn-primary" style="margin-top: 1rem;">Become a Donor</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Call to Action -->
+        <div class="content text-center" style="background-color: var(--light-red);">
+            <h3 style="color: var(--primary-red); margin-bottom: 1rem;">💪 Your Blood Can Save Lives</h3>
+            <p style="color: var(--dark-gray); margin-bottom: 1.5rem;">
+                Every donation counts. Join our community of life-savers today.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/donor-register" class="btn btn-danger">Register as Donor</a>
+                <a href="/request-blood" class="btn btn-outline">Request Blood</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Blood Bank Management System. All rights reserved.</p>
+    </footer>
+
+    <style>
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .request-card {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-red);
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px var(--shadow-hover);
+        }
+
+        .request-header {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient-info h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.4rem;
+        }
+
+        .blood-group-large {
+            font-size: 1.2rem;
+        }
+
+        .request-id {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .request-details {
+            padding: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .request-actions {
+            padding: 1.5rem;
+            background-color: var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .urgency-badge {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .requests-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .request-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .request-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</body>
+</html>

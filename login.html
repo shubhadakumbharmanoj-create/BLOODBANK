@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Blood Bank Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="content">
+        <div class="page-title">Welcome Back</div>
+
+        <div class="form-container">
+            <form action="{{ url_for('submit_login') }}" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="form-submit">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+
+            <div class="text-center mt-2">
+                <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
